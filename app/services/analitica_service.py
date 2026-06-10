@@ -32,12 +32,13 @@ def _value_counts(serie: pd.Series):
 
 
 def obtener_analisis_columna(nombre: str):
+    # Validar input
+    if not isinstance(nombre, str) or not nombre.strip():
+        raise ValueError("Nombre de columna inválido")
+
     df = _cargar_df_sql()
     if nombre not in df.columns:
-        raise ValueError({
-            "error": "Columna no encontrada",
-            "columnas_validas": list(df.columns)
-        })
+        raise ValueError(f"Columna no encontrada: {nombre}")
 
     serie = df[nombre]
     tipo = _detectar_tipo(nombre, serie)
