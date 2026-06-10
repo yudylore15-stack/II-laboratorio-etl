@@ -7,18 +7,25 @@ from app.services import analitica_service as svc
 
 @pytest.fixture(autouse=True)
 def mock_services(monkeypatch):
-    monkeypatch.setattr(svc, "obtener_analisis_columna", lambda nombre: {
-        "columna": nombre,
-        "tipo": "categorica",
-        "nulos": 0,
-        "valores_unicos": 2,
-    })
+    # El controlador importa las funciones directamente; parcheamos en el módulo del controlador
+    monkeypatch.setattr(
+        "app.controllers.analitica_controller.obtener_analisis_columna",
+        lambda nombre: {
+            "columna": nombre,
+            "tipo": "categorica",
+            "nulos": 0,
+            "valores_unicos": 2,
+        },
+    )
 
-    monkeypatch.setattr(svc, "obtener_perfil_por_id", lambda pid: {
-        "id": pid,
-        "vista_mongo": {"_id": pid},
-        "vista_sql": {"id_carta": pid},
-    })
+    monkeypatch.setattr(
+        "app.controllers.analitica_controller.obtener_perfil_por_id",
+        lambda pid: {
+            "id": pid,
+            "vista_mongo": {"_id": pid},
+            "vista_sql": {"id_carta": pid},
+        },
+    )
 
 
 def test_endpoint_analitica_columna():
