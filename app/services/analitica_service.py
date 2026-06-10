@@ -6,6 +6,11 @@ from app.database import client as mongo_client
 from app.models.personajes_sql import Base
 from app.services.etl_service import engine
 from app.database import db
+from app.services.utils import detectar_tipo_serie, value_counts_serie
+import logging
+
+
+logger = logging.getLogger(__name__)
 
 
 def _cargar_df_sql():
@@ -19,20 +24,11 @@ def _cargar_df_sql():
 
 
 def _detectar_tipo(columna, serie: pd.Series):
-    if serie.dtype == "bool":
-        return "booleana"
-    if pd.api.types.is_datetime64_any_dtype(serie):
-        return "fecha"
-    if pd.api.types.is_numeric_dtype(serie):
-        return "numerica"
-    return "categorica"
+    return detectar_tipo_serie(serie)
 
 
 def _value_counts(serie: pd.Series):
-    conteo = serie.value_counts(dropna=False).to_dict()
-    if pd.isna(serie.dtype):
-        return conteo
-    return conteo
+    return value_counts_serie(serie)
 
 
 def obtener_analisis_columna(nombre: str):
