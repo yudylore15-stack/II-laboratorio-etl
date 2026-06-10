@@ -13,7 +13,6 @@ router = APIRouter(
     tags=["Analítica"]
 )
 
-def analisis_columna(nombre: str):
 @router.get("/analitica/columna/{nombre}", response_model=AnaliticaColumnResponse)
 def analisis_columna(nombre: str):
     try:
@@ -32,7 +31,6 @@ def analisis_columna(nombre: str):
         logger.exception("Error interno en analitica columna %s", nombre)
         raise HTTPException(status_code=500, detail="Error interno en analítica")
 
-def perfil(id_personaje: str):
 @router.get("/perfil/{id_personaje}", response_model=PerfilResponse)
 def perfil(id_personaje: str):
     try:
