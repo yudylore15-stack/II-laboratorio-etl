@@ -108,7 +108,13 @@ def obtener_perfil_por_id(id_personaje: str):
 
     vista_sql = None
     if fila:
-        vista_sql = dict(fila)
+        try:
+            vista_sql = dict(fila._mapping)
+        except Exception:
+            try:
+                vista_sql = dict(fila)
+            except Exception:
+                vista_sql = None
 
     if not vista_mongo and not vista_sql:
         raise HTTPException(status_code=404, detail="Registro no encontrado en Mongo ni en MySQL.")
