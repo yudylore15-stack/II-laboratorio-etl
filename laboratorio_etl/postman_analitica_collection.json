@@ -1,0 +1,37 @@
+{
+  "info": {
+    "name": "Analitica API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Colección para probar los endpoints analíticos de Laboratorio ETL"
+  },
+  "item": [
+    {
+      "name": "Analizar columna",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8000/api/v1/analitica/columna/hp",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["api", "v1", "analitica", "columna", "hp"]
+        }
+      }
+    },
+    {
+      "name": "Obtener perfil por id",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8000/api/v1/perfil/xy7-10",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["api", "v1", "perfil", "xy7-10"]
+        }
+      }
+    }
+  ]
+}
